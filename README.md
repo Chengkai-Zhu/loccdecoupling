@@ -1,5 +1,3 @@
-<div align="center">
-
 # Decoupling shared quantum states with sublinear entanglement
 
 **A Lean 4 formalization of the paper and its supplement**
@@ -13,15 +11,13 @@
 
 [Setting](#operational-setting) · [Main results](#main-results) · [Proof roadmap](#proof-roadmap) · [Applications](#applications) · [Verify locally](#verify-locally) · [Acceptance record](docs/VERIFICATION.md)
 
-</div>
-
 **How many extra Bell pairs do Alice and Bob need to remove all correlations with a source’s memory while preserving their shared state?** They can always discard the batch and prepare it again at linear cost. The main theorem shows that the cost per copy can tend to zero. For full-rank entangled states, the error can vanish exactly when the number of extra Bell pairs grows faster than the square root of the batch size.
 
 ## Operational setting
 
 <img src="docs/figures/setting.svg" width="100%" alt="Alice and Bob share n copies and use b extra Bell pairs and classical messages. The source keeps R. The ideal output preserves all n shared copies and factors from R.">
 
-*Each column pairs Alice’s and Bob’s shares of one copy. The dashed line allows the source to be correlated with the entire batch. On the right, the tensor product separates the batch from the source. The approximation is measured on all three systems together.* [Figure source](docs/figures/setting.tex)
+*Each column pairs Alice’s and Bob’s shares of one copy. The dashed line allows the source to be correlated with the entire batch. On the right, the tensor product separates the batch from the source. The approximation is measured on all three systems together.*
 
 ### Input and reference
 
@@ -33,8 +29,8 @@ The source keeps an arbitrary finite-dimensional reference $R$. The allowed inpu
 \begin{aligned}
 \mathsf{Ext}_n(\rho;R)
 &=\left\{\tau\in\mathcal D(X^n\otimes R):
-     \operatorname{Tr}_R\tau=\rho_X^{\otimes n}\right\},\\[3pt]
-\tau_R&=\operatorname{Tr}_{X^n}\tau .
+     \mathrm{Tr}_R\tau=\rho_X^{\otimes n}\right\},\\[3pt]
+\tau_R&=\mathrm{Tr}_{X^n}\tau .
 \end{aligned}
 ```
 
@@ -70,7 +66,7 @@ Alice and Bob choose one protocol for $(\rho,n,b)$ before the reference and exte
 \sigma_{X^nR}^{\mathrm{ideal},\tau}=\rho_X^{\otimes n}\otimes\tau_R .
 ```
 
-The paper uses the **full trace norm** $\lVert M\rVert_1=\operatorname{Tr}\sqrt{M^\dagger M}$. The worst-case error of $P$ and the optimal error at budget $b$ are
+The paper uses the **full trace norm** $\lVert M\rVert_1=\mathrm{Tr}\sqrt{M^\dagger M}$. The worst-case error of $P$ and the optimal error at budget $b$ are
 
 ```math
 \begin{aligned}
@@ -146,39 +142,25 @@ The assumptions matter. A pure state already factors from every reference, and a
 | Budget form · `eq:budget-upper` | For every integer $b\ge0$, the optimum is at most $C_\rho' 2^{-c_\rho' b^2/n}$. | [`budgetUpper_general`](Decoupling/Converse/ThresholdGeneral.lean#L19) |
 | Converse · `th:threshold` | Under the two state assumptions above, $e_n\ge 2^{-C(1+b^2/n)}$ uniformly for large $n$ and $0\le b\le\delta n$. One classical reference bit suffices. | [`threshold_operational_converse`](Decoupling/Converse/ThresholdConverse.lean#L38) · [`threshold_oneBit_converse`](Decoupling/Converse/ThresholdConverse.lean#L46) |
 | Square-root threshold · `cor:threshold` | The equivalence above holds for every integer budget schedule. For $b_n/\sqrt n\to\infty$ and $b_n/n\to0$, the error exponent has order $b_n^2/n$. | [`threshold_iff_general`](Decoupling/Converse/ThresholdGeneral.lean#L32) · [`threshold_moderate_isTheta_general`](Decoupling/Converse/ThresholdGeneral.lean#L84) |
-| Minimum budget · `eq:moderate` | Under the same converse assumptions, the order is $\min\{n,\sqrt{n\log_2(1/\epsilon)}\}$ in the joint limit $n\to\infty$, $\epsilon\downarrow0$. | [`threshold_minBudget_isTheta_general`](Decoupling/Converse/ThresholdGeneral.lean#L93) |
+| Minimum budget · `eq:moderate` | Under the same converse assumptions, the order is $\min\bigl(n,\sqrt{n\log_2(1/\epsilon)}\bigr)$ in the joint limit $n\to\infty$, $\epsilon\downarrow0$. | [`threshold_minBudget_isTheta_general`](Decoupling/Converse/ThresholdGeneral.lean#L93) |
 
 ## Proof roadmap
 
-A shared shuffle leaves collective information about the source. The upper bound replaces that information by a coherent rotation, then decodes the retained systems. The converse uses a separate testing argument.
+A shared shuffle can leave collective information about the source. The construction uses coherent control to cancel this information. The converse tests how much correlation survives any protocol with a given budget.
 
-```mermaid
-flowchart TB
-    A["Coherent register<br/>and cancellation"] --> B["Decoder and<br/>failure estimate"]
-    B --> C["Finite control and<br/>LOCC simulation"]
-    C --> U["Universal upper bound"]
-    D["Fixed tolerances<br/>and additional copies"] --> E["Reweighting and<br/>forced insertion"]
-    E --> L["One-bit lower bound"]
-    U --> T["Square-root threshold"]
-    L --> T
-    U --> M["Mixed-state conversion<br/>and marginal cost"]
-    classDef upper fill:#e0f4ee,stroke:#007c75,color:#103d39
-    classDef lower fill:#e9effc,stroke:#365fb2,color:#17346d
-    classDef result fill:#152f4b,stroke:#152f4b,color:#ffffff
-    class A,B,C,U upper
-    class D,E,L lower
-    class T,M result
-```
+<img src="docs/figures/roadmap.svg" width="100%" alt="Coherent control, decoding and LOCC simulation give the universal upper bound. Testing, reweighting and a one-bit reference give the lower bound for entangled states with a product vector in their support. Together they yield the square-root threshold.">
+
+The two bounds meet at the [square-root threshold](Decoupling/Converse/ThresholdGeneral.lean#L32). The upper bound also feeds into the proofs of [mixed-state conversion and marginal cost](#applications).
 
 | Proof step | Manuscript labels | What Lean checks |
 |---|---|---|
-| 1 · Collective information | `sm:eq:shuffleinfo` | Schur–Weyl decomposition and the physical [shuffle information bound](Decoupling/Representation/ShuffleInformationPhysical.lean) of $(r^2-1)\log_2(n+1)$ bits for support rank $r$. |
-| 2 · Coherent control | `sm:lem:char`, `packet`, `cancel` | [Target expectations](Decoupling/Achievability/TargetExpectations.lean), [concentration modulo phase](Decoupling/Achievability/ConcentrationPolarPair.lean) and [`cancellation`](Decoupling/Achievability/Cancellation.lean#L418). |
-| 3 · Decoding and tails | `sm:lem:decode`, `direction`, `tail` | [`decode`](Decoupling/Achievability/Decode.lean#L20) gives error at most $2q$. [`oneDirection`](Decoupling/Achievability/OneDirection.lean#L18) and [`detectionByAveraging`](Decoupling/Achievability/DetectionByAveraging.lean#L25) bound the failure probability $q$. |
-| 4 · Physical implementation | `sm:lem:simulation`, `finite` | [`simulation_by_LOCC_complex`](Decoupling/LOCC/GateSimulationComplex.lean#L38) and [`exists_finiteControl`](Decoupling/Achievability/FiniteControl.lean#L121) implement the coherent operation with a deterministic budget. |
-| 5 · Assembly | `sm:eq:power`, `eq:free` | [`finiteControl_power`](Decoupling/Achievability/UniversalPower.lean#L25) keeps all three error terms $2q+4\sqrt{p_{\rm cut}}+2^{-h-1}$. [`eqFree_general`](Decoupling/Achievability/Universal.lean#L62) chooses the state-dependent constants. |
-| 6 · Testing converse | `sm:lem:centre`, `gain` | [`fixedTolerances_unconditional`](Decoupling/Converse/ThresholdConverse.lean#L20) and [`additionalCopies_unconditional`](Decoupling/Converse/ThresholdConverse.lean#L27) control the cost of producing extra copies. |
-| 7 · Lower bound | `sm:lem:reweight`, `sm:eq:forced` | [Reweighting](Decoupling/Converse/Reweighting.lean) and [forced insertion](Decoupling/Converse/ForcedInsertion.lean) give the [operational converse](Decoupling/Converse/ThresholdConverse.lean). |
+| Context · Collective information | `sm:eq:shuffleinfo` | Schur–Weyl decomposition and the physical [shuffle information bound](Decoupling/Representation/ShuffleInformationPhysical.lean) of $(r^2-1)\log_2(n+1)$ bits for support rank $r$. |
+| A1 · Coherent control | `sm:lem:char`, `packet`, `cancel` | [Target expectations](Decoupling/Achievability/TargetExpectations.lean), [concentration modulo phase](Decoupling/Achievability/ConcentrationPolarPair.lean) and [`cancellation`](Decoupling/Achievability/Cancellation.lean#L418). |
+| A2 · Decoding and tails | `sm:lem:decode`, `direction`, `tail` | [`decode`](Decoupling/Achievability/Decode.lean#L20) gives error at most $2q$. [`oneDirection`](Decoupling/Achievability/OneDirection.lean#L18) and [`detectionByAveraging`](Decoupling/Achievability/DetectionByAveraging.lean#L25) bound the failure probability $q$. |
+| A3 · LOCC simulation | `sm:lem:simulation`, `finite` | [`simulation_by_LOCC_complex`](Decoupling/LOCC/GateSimulationComplex.lean#L38) and [`exists_finiteControl`](Decoupling/Achievability/FiniteControl.lean#L121) implement the coherent operation with a deterministic budget. |
+| A · Upper bound | `sm:eq:power`, `eq:free` | [`finiteControl_power`](Decoupling/Achievability/UniversalPower.lean#L25) keeps all three error terms $2q+4\sqrt{p_{\rm cut}}+2^{-h-1}$. [`eqFree_general`](Decoupling/Achievability/Universal.lean#L62) chooses the state-dependent constants. |
+| B1 · Testing | `sm:lem:centre`, `gain` | [`fixedTolerances_unconditional`](Decoupling/Converse/ThresholdConverse.lean#L20) and [`additionalCopies_unconditional`](Decoupling/Converse/ThresholdConverse.lean#L27) control the cost of producing extra copies. |
+| B2–3 · Reweighting and one-bit witness | `sm:lem:reweight`, `sm:eq:forced` | [Reweighting](Decoupling/Converse/Reweighting.lean) and [forced insertion](Decoupling/Converse/ForcedInsertion.lean) give the [operational converse](Decoupling/Converse/ThresholdConverse.lean#L38) with a [one-bit witness](Decoupling/Converse/ThresholdConverse.lean#L46). |
 
 [Proof guide](docs/DEVELOPMENT.md) · [Representation theory](docs/REPRESENTATION.md) · [Protocol resource accounting](docs/ACCEPTANCE-PROTOCOLS.md) · [Gate simulation](docs/ACCEPTANCE-SIMULATION.md)
 

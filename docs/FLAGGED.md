@@ -15,7 +15,7 @@ e_n(b;\omega_p)=
 $$
 
 A greedy allocation attains the maximum. For independent
-$J,K\sim\operatorname{Bin}(n,p)$ and every integer $s\ge1$,
+$J,K\sim\mathrm{Bin}(n,p)$ and every integer $s\ge1$,
 
 $$
 2(1-2^{-s})\,\Pr\{K-J\ge b+s\}
@@ -25,7 +25,7 @@ $$
 In particular $e_n(b;\omega_p)=0$ exactly when $b\ge n$, and for
 $b_n/\sqrt n\to u$ the error tends to
 $2\bigl[1-\Phi_{\mathrm G}\bigl(u/\sqrt{2v}\bigr)\bigr]$ with $v=p(1-p)$,
-which is $\operatorname{erfc}(u)$ at $p=\tfrac12$. The moderate- and
+which is $\mathrm{erfc}(u)$ at $p=\tfrac12$. The moderate- and
 large-deviation rates of Corollary `sm:cor:rates` follow from the same
 sandwich in [FlaggedDeviationPrinciples](../Decoupling/LOCC/FlaggedDeviationPrinciples.lean).
 
@@ -86,13 +86,13 @@ $S\subseteq\{i:y_i=1\}$ of flagged positions with $\lvert S\rvert=\min\{j+b,\lve
 
 | Lemma | Lean | Role |
 |---|---|---|
-| $X=\sum_i c_i\lvert v_i\rangle\langle v_i\rvert$, $c_i\ge0$, $\operatorname{SN}(v_i)\le D$ $\Longrightarrow$ $\Lambda(X)=\sum_j c'_j\lvert v'_j\rangle\langle v'_j\rvert$, $c'_j\ge0$, $\operatorname{SN}(v'_j)\le D$ for every adaptive LOCC channel $\Lambda$ | `MultiRoundLOCC.schmidtClass_realization` | LOCC cannot raise the Schmidt number |
+| $X=\sum_i c_i\lvert v_i\rangle\langle v_i\rvert$, $c_i\ge0$, $\mathrm{SN}(v_i)\le D$ $\Longrightarrow$ $\Lambda(X)=\sum_j c'_j\lvert v'_j\rangle\langle v'_j\rvert$, $c'_j\ge0$, $\mathrm{SN}(v'_j)\le D$ for every adaptive LOCC channel $\Lambda$ | `MultiRoundLOCC.schmidtClass_realization` | LOCC cannot raise the Schmidt number |
 | $\Lambda\bigl(\lvert\phi_x\rangle\langle\phi_x\rvert\otimes\Phi_2^{\otimes b}\bigr)\in\mathcal S_{2^{\lvert x\rvert+b}}$ for every protocol with $b$ physical Bell pairs | `effectiveChannel_flagged_schmidtClass` | the flags fix the Schmidt budget of every output |
-| $\langle\phi_y\rvert X\lvert\phi_y\rangle\le f_{jk}\,\operatorname{Tr}(\Pi_yX)$ for $X\in\mathcal S_{2^{j+b}}$, $k=\lvert y\rvert$ | `rayWeight_le_gain_of_schmidtClass` | the gain: the largest overlap a rank $2^{j+b}$ output can have with a $k$-pair target |
+| $\langle\phi_y\rvert X\lvert\phi_y\rangle\le f_{jk}\,\mathrm{Tr}(\Pi_yX)$ for $X\in\mathcal S_{2^{j+b}}$, $k=\lvert y\rvert$ | `rayWeight_le_gain_of_schmidtClass` | the gain: the largest overlap a rank $2^{j+b}$ output can have with a $k$-pair target |
 | $2\bigl[1-\sum_y\min\{w_y,\langle\phi_y\rvert X\lvert\phi_y\rangle\}\bigr]\le\lVert X-Y\rVert_1$ for an orthonormal family with $w_y=\langle\phi_y\rvert Y\lvert\phi_y\rangle$, $\sum_y w_y=1$ | `two_mul_one_sub_sum_min_rayWeight_le_traceNorm` | reflection test: ray deficits give a trace-norm lower bound |
 | $e_n^{\mathrm{var}}(b)\le e_n(b;\omega_p)$ | `flaggedError_le_iidOperationalError` | converse half of Theorem `sm:thm:flag` |
 | $\exists\,S\simeq T_{\mathrm{in}}\sqcup T_{\mathrm{res}}$ with $S\subseteq\{i:y_i=1\}$, $T_{\mathrm{in}}\subseteq\{t:x_t=1\}$, $T_{\mathrm{res}}\subseteq\{1,\dots,b\}$ and $\lvert S\rvert=\min\{\lvert x\rvert+b,\lvert y\rvert\}$ | `exists_Routing` | routes exactly $\min(j+b,k)$ Bell pairs into the flagged output slots |
-| $0\le\sigma_y^S-f_{jk}\tau_y$ and $\operatorname{Tr}(\sigma_y^S-f_{jk}\tau_y)=1-f_{jk}$ | `sectorOutput2_sub_gain` | the output sector attains the gain exactly |
+| $0\le\sigma_y^S-f_{jk}\tau_y$ and $\mathrm{Tr}(\sigma_y^S-f_{jk}\tau_y)=1-f_{jk}$ | `sectorOutput2_sub_gain` | the output sector attains the gain exactly |
 | $\bigl\lVert\sum_y\frac{q_{\lvert y\rvert}}{\binom{n}{\lvert y\rvert}}\sigma_y^{S_y}-\sum_y p^{\lvert y\rvert}(1-p)^{n-\lvert y\rvert}\tau_y\bigr\rVert_1\le 2\bigl[1-\sum_{k=0}^n f_{jk}q_k\bigr]$ for $q\in\mathcal D_n$ with $f_{jk}q_k\le P_k$ | `traceNorm_sum_sectorOutput2_sub_target2_le` | error of the routed, dephased mixture at input count $j$ |
 | $\max_{q\in\mathcal D_n}\sum_k\min\{P_k,f_{jk}q_k\}=\sum_k\min\{P_k,f_{jk}q_k^{\mathrm{greedy}}\}=\sum_k f_{jk}q_k^{\mathrm{greedy}}$ | `conditionalOptimum_eq_greedyAllocation` | the optimizer: fill counts in increasing order up to capacity $P_k/f_{jk}$ |
 | $e_n(b;\omega_p)\le e_n^{\mathrm{var}}(b)$ | `iidOperationalError_le_flaggedError` | achievability half; with the converse row it gives `iidOperationalError_eq_flaggedError` |
@@ -110,6 +110,6 @@ $S\subseteq\{i:y_i=1\}$ of flagged positions with $\lvert S\rvert=\min\{j+b,\lve
 - The central-limit squeeze uses the offset $\lfloor\sqrt{\lfloor\sqrt n\rfloor}\rfloor$
   where the paper uses $\lceil n^{1/4}\rceil$.
 - The Gaussian limit is stated with the standard normal CDF;
-  $\operatorname{erfc}$ is not defined in the library.
+  $\mathrm{erfc}$ is not defined in the library.
 
 </details>

@@ -1,0 +1,59 @@
+% Build from the repository root
+% mkdir -p .lake/fig
+% latex -halt-on-error -output-directory=.lake/fig docs/figures/roadmap.tex
+% dvisvgm --no-fonts --exact --precision=4 -o docs/figures/roadmap.svg .lake/fig/roadmap.dvi
+\ifdefined\pdfoutput\ifnum\pdfoutput=0 \def\pgfsysdriver{pgfsys-dvisvgm.def}\fi\fi
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{152F4B}
+\definecolor{upper}{HTML}{00776F}
+\definecolor{lower}{HTML}{345BA5}
+\definecolor{detail}{HTML}{425B70}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\sffamily\large,text=ink,inner sep=0pt},
+  heading/.style={text height=10pt,text depth=2pt,font=\sffamily\bfseries\Large},
+  stagename/.style={font=\sffamily\bfseries\large,anchor=west},
+  subtitle/.style={font=\sffamily\normalsize,anchor=west,text=detail}]
+  \fill[white] (0,0) rectangle (19,11.8);
+  \foreach \x/\colorname/\titletext/\joinpoint/\tagname in {0/upper/Achievability/6.95/A,9.7/lower/Converse/2.35/B}{
+    \begin{scope}[shift={(\x,0)}]
+      \fill[\colorname!5,rounded corners=6pt] (.2,2.76) rectangle (9.1,11.6);
+      \node[heading,text=\colorname] at (4.65,11.01) {\titletext};
+      \draw[\colorname!30,line width=.8pt] (.72,9.68) -- (8.58,9.68);
+      \draw[\colorname!55,line width=1pt] (1.04,8.9) -- (1.04,5.36);
+      \foreach \y/\indexno in {8.9/1,7.13/2,5.36/3}{
+        \node[circle,fill=\colorname,text=white,font=\sffamily\bfseries\small,
+              minimum size=7.2mm] at (1.04,\y) {\tagname\indexno};
+      }
+      \fill[\colorname!12,rounded corners=4pt] (.54,3.08) rectangle (8.76,4.29);
+      \draw[\colorname,line width=1.15pt,rounded corners=5pt,-{Latex[length=2.4mm]}]
+        (4.65,3.08) -- (4.65,2.38) -- (\joinpoint,2.38) -- (\joinpoint,1.89);
+    \end{scope}
+  }
+  \node[text=upper] at (4.65,10.19) {Every fixed state};
+  \node[text=lower,align=center,font=\sffamily\normalsize] at (14.35,10.19)
+     {Entangled state with a product\\vector in its support};
+  \foreach \x/\y/\labeltext/\descriptiontext in {
+    1.66/8.9/Coherent control/Cancel the collective signal.,
+    1.66/7.13/Decoding/Bound the failure probability $q$.,
+    1.66/5.36/LOCC simulation/Implement finite control within budget.,
+    11.36/8.9/Testing/Bound the gain from extra copies.,
+    11.36/7.13/Reweighting/Force product states into the batch.,
+    11.36/5.36/One-bit witness/Expose residual correlations with $R$.}{
+    \node[stagename] at (\x,\y) {\labeltext};
+    \node[subtitle] at (\x,\y-.59) {\descriptiontext};
+  }
+  \node[text=upper] at (4.65,3.87) {$e_n(b;\rho)\le C'_\rho\,2^{-c'_\rho b^2/n}$};
+  \node[text=lower] at (14.35,3.87) {$e_n(b;\rho)\ge 2^{-C(1+b^2/n)}$};
+  \node[text=upper,font=\sffamily\small] at (4.65,3.32) {All $n\ge 1$ and $b\ge 0$};
+  \node[text=lower,font=\sffamily\small] at (14.35,3.32) {$n\ge n_0$ and $0\le b\le\delta n$};
+  \fill[ink,rounded corners=6pt] (.2,.2) rectangle (18.8,1.89);
+  \node[heading,text=white] at (4.75,1.045) {Square-root threshold};
+  \draw[white!40!ink] (9.15,.54) -- (9.15,1.55);
+  \node[text=white,font=\Large] at (13.97,1.045)
+    {$e_n(b_n;\rho)\to 0\ \Longleftrightarrow\ b_n/\sqrt{n}\to\infty$};
+\end{tikzpicture}
+\end{document}

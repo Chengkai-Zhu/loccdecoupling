@@ -73,7 +73,7 @@ operator $T_x$ satisfies
 
 $$
 \lVert P_x-T_x\rVert_\mathrm{op}≤4^{-m},\qquad
-\operatorname{OSR}(T_x)≤2^{(e+2)m+2dj},
+\mathrm{OSR}(T_x)≤2^{(e+2)m+2dj},
 $$
 
 where $d=BD$ and OSR counts local product operators. These bounds hold
@@ -131,7 +131,7 @@ cites Lemma 2.1 in `sm:lem:repair`.
 
 Fix a projection $P$ and a Bell rate $g>0$. There must be a threshold
 $δ>0$ such that for each $0<p<δ$ and each fixed $ω$ with
-$\operatorname{Tr}[(I-P)ω]≤p$, one can choose $B_n=ng+o(n)$ and $ε_n→0$.
+$\mathrm{Tr}[(I-P)ω]≤p$, one can choose $B_n=ng+o(n)$ and $ε_n→0$.
 For any channels $F_x$ implementable with $k$ Bell pairs each, a single
 LOCC channel using at most $B_n+k$ pairs must approximate
 

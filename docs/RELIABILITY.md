@@ -65,7 +65,7 @@ closed form are kernel-checked in `LOCC/{FlaggedInverseBudget,FlaggedBalancedRat
   `binaryEntropy2Inv`.
 - **Operational MD/LD for the flagged state (✅)** —
   `LOCC/FlaggedDeviationPrinciples`:
-  $-\log e_n(b_n)/n\to\operatorname{rateFunction}(p(1-p))\beta$ for
+  $-\log e_n(b_n)/n\to\mathrm{rateFunction}(p(1-p))\beta$ for
   $b_n/n\to\beta<1$, and
   $-\log e_n(b_n)/(b_n^2/(4p(1-p)n))\to1$ for $b_n/n\to0$, $b_n^2/n\to\infty$,
   with the base-two forms.
