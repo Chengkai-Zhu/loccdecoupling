@@ -1,0 +1,11 @@
+name = "Decoupling"
+defaultTargets = ["Decoupling"]
+
+[[require]]
+name = "QIT"
+git = "https://github.com/QuAIR/Lean-QIT.git"
+rev = "86d2468edb9bb4560be3f2868fac3d18cb438e4a"
+
+[[lean_lib]]
+name = "Decoupling"
+moreLeanArgs = ["-DautoImplicit=false"]
