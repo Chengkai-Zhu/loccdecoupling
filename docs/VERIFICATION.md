@@ -4,9 +4,13 @@
 
 ## Checked release snapshot
 
-The table records a local run with the [pinned Lean toolchain](../lean-toolchain)
-and [library dependencies](../lake-manifest.json). Lake job counts depend on
-the dependency graph. The two scripts below discover the sources from the checkout.
+[GitHub Actions run 50574766638](https://github.com/Chengkai-Zhu/loccdecoupling/actions/runs/50574766638)
+passed on 20 December 2026 at commit
+[`7d73956`](https://github.com/Chengkai-Zhu/loccdecoupling/commit/7d7395676cbc2f044448c41523680d1c04cf03d0).
+The Ubuntu runner and the local checkout agreed on the first four checks
+below with the [pinned Lean toolchain](../lean-toolchain) and
+[library dependencies](../lake-manifest.json). The negative controls were
+run separately on the local checkout.
 
 | Check | Observed result |
 |---|---|
@@ -14,7 +18,7 @@ the dependency graph. The two scripts below discover the sources from the checko
 | [Central audit](../Decoupling/Audit.lean) | 3,889 distinct declarations. Every axiom report used a subset of `propext`, `Classical.choice` and `Quot.sound`. |
 | [Statement comparison](../comparator/targets.txt) | All 31 target types matched the reviewed statements. All 369 project definition fingerprints matched. |
 | Proof replay | The checker loaded 84,829 declarations and replayed the original proof dependencies in an empty Lean kernel environment. All 31 targets passed. |
-| Negative controls | The checker rejected the substituted statement and rejected the original proof dependencies with an empty axiom allowlist. |
+| Negative controls (local only) | The checker rejected the substituted statement and rejected the original proof dependencies with an empty axiom allowlist. |
 
 ```bash
 python3 scripts/verify.py
