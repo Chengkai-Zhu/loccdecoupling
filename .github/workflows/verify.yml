@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['**/*.lean', 'scripts/*.py', '**/lean-toolchain', '**/lakefile.toml', '**/lake-manifest.json', 'comparator/*.txt', '.github/workflows/verify.yml']
+    paths: ['README.md', 'docs/VERIFICATION.md', '**/*.lean', 'scripts/*.py', '**/lean-toolchain', '**/lakefile.toml', '**/lake-manifest.json', 'comparator/*.txt', '.github/workflows/verify.yml']
   pull_request:
     paths: ['**/*.lean', 'scripts/*.py', '**/lean-toolchain', '**/lakefile.toml', '**/lake-manifest.json', 'comparator/*.txt', '.github/workflows/verify.yml']
 
