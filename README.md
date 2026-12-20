@@ -4,6 +4,7 @@
 
 **A Lean 4 formalization of the paper and its supplement**
 
+[![Verify Lean proofs](https://github.com/Chengkai-Zhu/loccdecoupling/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chengkai-Zhu/loccdecoupling/actions/workflows/verify.yml)
 [![Lean 4.34.0](https://img.shields.io/badge/Lean-4.34.0-315b82)](lean-toolchain)
 [![Mathlib 4.34.0](https://img.shields.io/badge/Mathlib-4.34.0-315b82)](lake-manifest.json)
 [![Lean-QIT](https://img.shields.io/badge/Lean--QIT-86d2468-007c75)](https://github.com/QuAIR/Lean-QIT/tree/86d2468edb9bb4560be3f2868fac3d18cb438e4a)
@@ -95,8 +96,8 @@ The [conversion proofs](docs/COST.md) include singular entangled targets. The co
 Install [Elan](https://github.com/leanprover/elan), Git and Python 3. The repository pins Lean, Mathlib and [QuAIR Lean-QIT](https://github.com/QuAIR/Lean-QIT). The verification scripts use the Python standard library.
 
 ```bash
-git clone https://github.com/Chengkai-Zhu/lean-decoupling.git
-cd lean-decoupling
+git clone https://github.com/Chengkai-Zhu/loccdecoupling.git
+cd loccdecoupling
 lake exe cache get          # optional Mathlib cache
 python3 scripts/verify.py   # library, examples and axiom audit
 python3 scripts/compare.py  # reviewed statements and kernel replay
