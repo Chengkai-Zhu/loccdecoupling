@@ -1,0 +1,67 @@
+% From the repository root, with LaTeX and dvisvgm installed, run
+% mkdir -p .lake/fig
+% latex -halt-on-error -output-directory=.lake/fig docs/figures/setting.tex
+% dvisvgm --no-fonts --exact --precision=4 -o docs/figures/setting.svg .lake/fig/setting.dvi
+\ifdefined\pdfoutput\ifnum\pdfoutput=0 \def\pgfsysdriver{pgfsys-dvisvgm.def}\fi\fi
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{152F4B}
+\definecolor{alice}{HTML}{007C75}
+\definecolor{bob}{HTML}{365FB2}
+\definecolor{ref}{HTML}{AD451F}
+\definecolor{edge}{HTML}{B5C9D8}
+\definecolor{pale}{HTML}{F4F8FB}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={font=\sffamily\large,text=ink,inner sep=0pt},
+  heading/.style={font=\sffamily\bfseries\Large},
+  wire/.style={line width=1pt,-{Latex[length=2.2mm]}},
+  reg/.style={rounded corners=3pt,minimum width=9mm,minimum height=8mm},
+  op/.style={rounded corners=4pt,minimum width=63mm,minimum height=10mm,
+             text=white,font=\sffamily\bfseries\large}]
+  \fill[white] (0,0) rectangle (19,8);
+  \fill[pale,rounded corners=6pt] (5.9,1.85) rectangle (13.1,7.8);
+  \node[heading] at (2.85,7.25) {Source input};
+  \node[heading] at (9.5,7.25) {Adaptive LOCC};
+  \node[heading] at (16.15,7.25) {Ideal target};
+  \node at (2.85,6.33) {$\tau_{X^n R}$};
+  \node at (9.5,6.33) {$\mathcal L_{P,b}$};
+  \node at (16.15,6.33) {$\rho_X^{\otimes n}\otimes\tau_R$};
+
+  % The same joint marginal is required on both sides.
+  \foreach \x in {2.85,16.15}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[edge,rounded corners=5pt,line width=.8pt] (-2.23,2.05) rectangle (2.23,5.77);
+      \foreach \i/\j in {-1.48/1,-.38/2,1.48/n}{
+        \draw[edge,line width=.9pt] (\i,5) -- (\i,2.82);
+        \node[reg,fill=alice!10,text=alice] at (\i,5) {$A_{\j}$};
+        \node[fill=white,inner sep=2pt] at (\i,3.91) {$\rho_X$};
+        \node[reg,fill=bob!10,text=bob] at (\i,2.82) {$B_{\j}$};
+      }
+      \foreach \y in {5,3.91,2.82}{\node at (.56,\y) {$\cdots$};}
+    \end{scope}
+  }
+  \node[op,fill=alice] at (9.5,5) {Alice's local operations};
+  \node[op,fill=bob] at (9.5,2.82) {Bob's local operations};
+  \foreach \y/\c in {5/alice,2.82/bob}{
+    \draw[wire,\c] (5.08,\y) -- (6.34,\y);
+  }
+  \node[font=\LARGE] at (13.37,3.91) {$\approx$};
+  \draw[ink,line width=.7pt,double=white,double distance=1.6pt] (6.83,4.5) -- (6.83,3.32);
+  \foreach \y in {4.5,3.32}{\fill[ink] (6.83,\y) circle (2.3pt);}
+  \node[align=center] at (8.07,3.91) {$b$ Bell\\pairs};
+  \draw[ink,line width=1pt,{Latex[length=2mm]}-{Latex[length=2mm]}] (9.76,4.45) -- (9.76,3.37);
+  \node[align=center] at (11.25,3.91) {Classical\\messages};
+
+  % The reference bypasses the protocol.
+  \fill[ref!7,rounded corners=4pt] (.62,.21) rectangle (18.38,1.28);
+  \draw[ref,densely dashed,line width=1.2pt] (2.85,2.05) -- (2.85,1.28);
+  \node[font=\large] at (16.15,1.665) {$\otimes$};
+  \foreach \x in {2.85,16.15}{\node[text=ref] at (\x,.745) {$\tau_R$};}
+  \draw[wire,ref] (3.47,.745) -- (15.53,.745);
+  \node[fill=ref!7,text=ref,inner xsep=8pt] at (9.5,.745)
+    {Source memory $R$ stays untouched \quad $\mathrm{id}_R$};
+\end{tikzpicture}
+\end{document}
