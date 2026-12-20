@@ -5,21 +5,21 @@
 ## The finite-block formula
 
 For $\omega_p=p\Phi_2+(1-p)\lvert22\rangle\langle22\rvert$ on two qutrits and $0<p<1$,
-write $P_j=\binom nj p^j(1-p)^{n-j}$ and $f_{jk}=\min\{1,2^{j+b-k}\}$, and let
-$\mathcal D_n$ be the probability simplex on $\{0,\dots,n\}$.
+write $P_j=\binom nj p^j(1-p)^{n-j}$ and $f_{jk}=\min\lbrace 1,2^{j+b-k}\rbrace$, and let
+$\mathcal D_n$ be the probability simplex on $\lbrace 0,\dots,n\rbrace$.
 
 $$
 e_n(b;\omega_p)=
 2\sum_{j=0}^{n}P_j
-\left[1-\max_{q\in\mathcal D_n}\sum_{k=0}^{n}\min\{P_k,f_{jk}q_k\}\right].
+\left[1-\max_{q\in\mathcal D_n}\sum_{k=0}^{n}\min\lbrace P_k,f_{jk}q_k\rbrace\right].
 $$
 
 A greedy allocation attains the maximum. For independent
 $J,K\sim\mathrm{Bin}(n,p)$ and every integer $s\ge1$,
 
 $$
-2(1-2^{-s})\,\Pr\{K-J\ge b+s\}
-\;\le\; e_n(b;\omega_p)\;\le\; 2\,\Pr\{K-J>b\}.
+2(1-2^{-s})\,\Pr\lbrace K-J\ge b+s\rbrace
+\;\le\; e_n(b;\omega_p)\;\le\; 2\,\Pr\lbrace K-J>b\rbrace.
 $$
 
 In particular $e_n(b;\omega_p)=0$ exactly when $b\ge n$, and for
@@ -82,19 +82,19 @@ Bell pairs at the positions where $x_i=1$; $\Pi_y$ projects onto the sector in
 which both laboratories read the flag string $y$; $\mathcal S_D$ is the cone of
 nonnegative combinations of states with Schmidt rank at most $D$; $\sigma_y^S$
 and $\tau_y$ are the output and target sector states for a set
-$S\subseteq\{i:y_i=1\}$ of flagged positions with $\lvert S\rvert=\min\{j+b,\lvert y\rvert\}$.
+$S\subseteq\lbrace i:y_i=1\rbrace$ of flagged positions with $\lvert S\rvert=\min\lbrace j+b,\lvert y\rvert\rbrace$.
 
 | Lemma | Lean | Role |
 |---|---|---|
 | $X=\sum_i c_i\lvert v_i\rangle\langle v_i\rvert$, $c_i\ge0$, $\mathrm{SN}(v_i)\le D$ $\Longrightarrow$ $\Lambda(X)=\sum_j c'_j\lvert v'_j\rangle\langle v'_j\rvert$, $c'_j\ge0$, $\mathrm{SN}(v'_j)\le D$ for every adaptive LOCC channel $\Lambda$ | `MultiRoundLOCC.schmidtClass_realization` | LOCC cannot raise the Schmidt number |
 | $\Lambda\bigl(\lvert\phi_x\rangle\langle\phi_x\rvert\otimes\Phi_2^{\otimes b}\bigr)\in\mathcal S_{2^{\lvert x\rvert+b}}$ for every protocol with $b$ physical Bell pairs | `effectiveChannel_flagged_schmidtClass` | the flags fix the Schmidt budget of every output |
 | $\langle\phi_y\rvert X\lvert\phi_y\rangle\le f_{jk}\,\mathrm{Tr}(\Pi_yX)$ for $X\in\mathcal S_{2^{j+b}}$, $k=\lvert y\rvert$ | `rayWeight_le_gain_of_schmidtClass` | the gain: the largest overlap a rank $2^{j+b}$ output can have with a $k$-pair target |
-| $2\bigl[1-\sum_y\min\{w_y,\langle\phi_y\rvert X\lvert\phi_y\rangle\}\bigr]\le\lVert X-Y\rVert_1$ for an orthonormal family with $w_y=\langle\phi_y\rvert Y\lvert\phi_y\rangle$, $\sum_y w_y=1$ | `two_mul_one_sub_sum_min_rayWeight_le_traceNorm` | reflection test: ray deficits give a trace-norm lower bound |
+| $2\bigl[1-\sum_y\min\lbrace w_y,\langle\phi_y\rvert X\lvert\phi_y\rangle\rbrace\bigr]\le\lVert X-Y\rVert_1$ for an orthonormal family with $w_y=\langle\phi_y\rvert Y\lvert\phi_y\rangle$, $\sum_y w_y=1$ | `two_mul_one_sub_sum_min_rayWeight_le_traceNorm` | reflection test: ray deficits give a trace-norm lower bound |
 | $e_n^{\mathrm{var}}(b)\le e_n(b;\omega_p)$ | `flaggedError_le_iidOperationalError` | converse half of Theorem `sm:thm:flag` |
-| $\exists\,S\simeq T_{\mathrm{in}}\sqcup T_{\mathrm{res}}$ with $S\subseteq\{i:y_i=1\}$, $T_{\mathrm{in}}\subseteq\{t:x_t=1\}$, $T_{\mathrm{res}}\subseteq\{1,\dots,b\}$ and $\lvert S\rvert=\min\{\lvert x\rvert+b,\lvert y\rvert\}$ | `exists_Routing` | routes exactly $\min(j+b,k)$ Bell pairs into the flagged output slots |
+| $\exists\,S\simeq T_{\mathrm{in}}\sqcup T_{\mathrm{res}}$ with $S\subseteq\lbrace i:y_i=1\rbrace$, $T_{\mathrm{in}}\subseteq\lbrace t:x_t=1\rbrace$, $T_{\mathrm{res}}\subseteq\lbrace 1,\dots,b\rbrace$ and $\lvert S\rvert=\min\lbrace \lvert x\rvert+b,\lvert y\rvert\rbrace$ | `exists_Routing` | routes exactly $\min(j+b,k)$ Bell pairs into the flagged output slots |
 | $0\le\sigma_y^S-f_{jk}\tau_y$ and $\mathrm{Tr}(\sigma_y^S-f_{jk}\tau_y)=1-f_{jk}$ | `sectorOutput2_sub_gain` | the output sector attains the gain exactly |
 | $\bigl\lVert\sum_y\frac{q_{\lvert y\rvert}}{\binom{n}{\lvert y\rvert}}\sigma_y^{S_y}-\sum_y p^{\lvert y\rvert}(1-p)^{n-\lvert y\rvert}\tau_y\bigr\rVert_1\le 2\bigl[1-\sum_{k=0}^n f_{jk}q_k\bigr]$ for $q\in\mathcal D_n$ with $f_{jk}q_k\le P_k$ | `traceNorm_sum_sectorOutput2_sub_target2_le` | error of the routed, dephased mixture at input count $j$ |
-| $\max_{q\in\mathcal D_n}\sum_k\min\{P_k,f_{jk}q_k\}=\sum_k\min\{P_k,f_{jk}q_k^{\mathrm{greedy}}\}=\sum_k f_{jk}q_k^{\mathrm{greedy}}$ | `conditionalOptimum_eq_greedyAllocation` | the optimizer: fill counts in increasing order up to capacity $P_k/f_{jk}$ |
+| $\max_{q\in\mathcal D_n}\sum_k\min\lbrace P_k,f_{jk}q_k\rbrace=\sum_k\min\lbrace P_k,f_{jk}q_k^{\mathrm{greedy}}\rbrace=\sum_k f_{jk}q_k^{\mathrm{greedy}}$ | `conditionalOptimum_eq_greedyAllocation` | the optimizer: fill counts in increasing order up to capacity $P_k/f_{jk}$ |
 | $e_n(b;\omega_p)\le e_n^{\mathrm{var}}(b)$ | `iidOperationalError_le_flaggedError` | achievability half; with the converse row it gives `iidOperationalError_eq_flaggedError` |
 
 <details>

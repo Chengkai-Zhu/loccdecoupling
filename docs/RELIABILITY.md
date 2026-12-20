@@ -9,7 +9,7 @@ enters Lean as $\gamma\ln2$.) For a prescribed exponent $\gamma\ge0$, with
 $\Gamma=\liminf_{n\to\infty}-n^{-1}\log\varepsilon_n$ and $-\log0=+\infty$,
 
 $$
-\beta_\rho(\gamma)=\inf\left\{\limsup_{n\to\infty} b_n/n:\ \varepsilon_n\to0,\ \Gamma\ge\gamma\right\}.
+\beta_\rho(\gamma)=\inf\left\lbrace \limsup_{n\to\infty} b_n/n:\ \varepsilon_n\to0,\ \Gamma\ge\gamma\right\rbrace.
 $$
 
 Proposition `prop:rare` gives
@@ -41,7 +41,7 @@ for every state and nonnegative exponent.
 For the flagged states the large-deviation rate gives
 $\beta_{\omega_p}(\gamma)=I_p^{-1}(\gamma)$ for $0\le\gamma<-\log v$ and $1$
 otherwise, and at $p=\tfrac12$ the closed form
-$\beta_{\omega_{1/2}}(\gamma)=1-2h_2^{-1}\!\left(\max\{0,1-\gamma/2\}\right)$,
+$\beta_{\omega_{1/2}}(\gamma)=1-2h_2^{-1}\!\left(\max\lbrace 0,1-\gamma/2\rbrace\right)$,
 with $h_2^{-1}$ taken on $[0,1/2]$. In Lean the flagged inverse budget and this
 closed form are kernel-checked in `LOCC/{FlaggedInverseBudget,FlaggedBalancedRates}`.
 
@@ -74,12 +74,12 @@ closed form are kernel-checked in `LOCC/{FlaggedInverseBudget,FlaggedBalancedRat
   maximal exponent and $1$ at or above it; the paper's base-two $\gamma$ enters
   as $\gamma\log 2$ because `errExponent` uses natural logarithms.
 - **First balanced rate curve (✅)** — `LOCC/FlaggedBalancedRates`:
-  $\beta_{\omega_{1/2}}(\gamma)=1-2h_2^{-1}(\max\{0,1-\gamma/2\})$.
+  $\beta_{\omega_{1/2}}(\gamma)=1-2h_2^{-1}(\max\lbrace 0,1-\gamma/2\rbrace)$.
 - **Second balanced rate curve (✅)**. `flaggedFeasible` dephases each
   feasible state locally without increasing its cost or relative entropy.
   `isLeast_flaggedHalf_cost` finds an optimizer over all two-qutrit states.
   For every $γ≥0$, `reliabilityCost_flaggedHalf` gives
-  $L_{\omega_{1/2}}(γ)=\tfrac12-h_2^{-1}(\max\{0,1-γ\})$.
+  $L_{\omega_{1/2}}(γ)=\tfrac12-h_2^{-1}(\max\lbrace 0,1-γ\rbrace)$.
   `reverseRelativeEntropy_flaggedHalf` proves $E_{\mathrm{rev}}=1$ bit.
 - **Operational reliability converse (#25)**. `ReliabilityWinterFree`
   uses a converted preparation sequence and convexity. It includes the
@@ -103,8 +103,7 @@ closed form are kernel-checked in `LOCC/{FlaggedInverseBudget,FlaggedBalancedRat
   $a_i\otimes b_i$ have Gram matrix $(6I-J)/5$;
   orthogonal projectors `icoP`, `icoQ` of ranks 4 and 5; `ico_isPPT_sigma`
   (PPT for every $\sigma_p$, $p\in[0,1]$); explicit 60-element rotation data
-  over $\mathbb{Z}[\varphi]$ (the matrices $2U_g$; the rotations $U_g$ lie in
-  $\tfrac12\mathbb{Z}[\varphi]\subset\mathbb{Q}(\sqrt5)$) closed under
+  over $\mathbb{Z}[\varphi]$ (the matrices $2U_g$; the rotations $U_g$ lie in $`\tfrac12\mathbb{Z}[\varphi]\subset\mathbb{Q}(\sqrt5)`$) closed under
   products and inverses, acting on the
   six axes up to signs, with order counts $1,15,20,24$ and traces $9,1,0,-1$;
   the group average equals the twirl (`icoTwirlLin_eq_twirl`) and is realized
@@ -132,7 +131,7 @@ closed form are kernel-checked in `LOCC/{FlaggedInverseBudget,FlaggedBalancedRat
   budget `exactBellBudget_eq_ceilLog2_schmidtNumber` (least zero-error budget
   $= \lceil \log_2 SN(\rho^{\otimes n})\rceil$ when the support contains a
   product vector). `ExactReplacementBlock` proves the block-repetition inequality
-  $b_n^{\mathrm{exact}} \ge n E_C(\rho)$. The positive fixed-$n$ gap is proved in `ExactInfimum`.
+  $b_n^{\mathrm{exact}} \ge n E_C(\rho)$. `ExactInfimum` proves a positive gap for each fixed $n$.
 - **Product optimality (#29)**. `ProductGeneral` applies `eqFree_general`
   to the first marginal. The preparation protocol is followed by decoupling
   across the reordered cut with $h=\lceil n^{2/3}\rceil$.

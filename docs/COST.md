@@ -25,9 +25,9 @@ state repair, regularity of the cost, or the existence of an optimizer.
   [CostReciprocalBounds](../Decoupling/LOCC/CostReciprocalBounds.lean)
   identifies their common value as $E_C(ρ)/E_C(σ)$. More generally,
 
-  $$
+  ```math
   \frac{E_D(ρ)}{E_C(σ)} ≤ R(ρ→σ) ≤ R_m(ρ→σ) ≤ \frac{E_C(ρ)}{E_C(σ)}.
-  $$
+  ```
 
   Only the last inequality requires that at least one of the two costs
   be nonzero. The rates use extended nonnegative reals with $0/0=0$.
