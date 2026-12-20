@@ -8,6 +8,7 @@
 [![Mathlib 4.34.0](https://img.shields.io/badge/Mathlib-4.34.0-315b82)](lake-manifest.json)
 [![Lean-QIT](https://img.shields.io/badge/Lean--QIT-86d2468-007c75)](https://github.com/QuAIR/Lean-QIT/tree/86d2468edb9bb4560be3f2868fac3d18cb438e4a)
 [![Standard axioms only](https://img.shields.io/badge/axioms-standard_only-007c75)](Decoupling/Audit.lean)
+[![Apache License 2.0](https://img.shields.io/badge/license-Apache--2.0-52677b)](LICENSE)
 
 [Main results](#main-results) · [Proof roadmap](#proof-roadmap) · [Applications](#applications) · [Verify locally](#verify-locally) · [Acceptance record](docs/VERIFICATION.md)
 
@@ -117,8 +118,7 @@ import Decoupling
 
 [Verification and scope](docs/VERIFICATION.md) · [Comparator design](comparator/README.md) · [Module reference](docs/CERTIFIED.md) · [Contributing](CONTRIBUTING.md)
 
-## Reuse
+## License
 
-This repository publishes the Lean sources for inspection and verification.
-No separate reuse license is specified for the project. The linked dependencies
-retain their own licenses.
+The source code and documentation in this repository are licensed under the
+[Apache License, Version 2.0](LICENSE). Dependencies retain their own licenses.
