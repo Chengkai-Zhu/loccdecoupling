@@ -1,6 +1,6 @@
-# Decoupling shared quantum states with sublinear entanglement
+# LOCC Decoupling with Sublinear Entanglement
 
-**A Lean 4 formalization of the paper and its supplement**
+**Lean 4 formalization** of *Decoupling shared quantum states with sublinear entanglement* and its supplement.
 
 [![Verify Lean proofs](https://github.com/Chengkai-Zhu/loccdecoupling/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chengkai-Zhu/loccdecoupling/actions/workflows/verify.yml)
 [![Lean 4.34.0](https://img.shields.io/badge/Lean-4.34.0-315b82)](lean-toolchain)
